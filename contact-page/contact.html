@@ -37,6 +37,7 @@
                         console.log('Message sent successfully!');
                         status.textContent = 'Message successfully sent.';
                         status.hidden = false;
+                        form.reset();
                         sendButton.disabled = false;
                     }, function(error) {
                         console.log('MESSAGE FAILED...', error);
@@ -84,8 +85,8 @@
         </form>
     </main>
     <footer class="site-footer">
-        <a href="https://www.linkedin.com/in/ethan-cockrell/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile">in</a>
-        <a href="https://github.com/escockrell" target="_blank" rel="noopener noreferrer" title="GitHub Profile">GH</a>
+        <a href="https://www.linkedin.com/in/ethan-cockrell/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn profile">in</a>
+        <a href="https://github.com/escockrell" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub profile">GH</a>
     </footer>
 </body>
 </html>
