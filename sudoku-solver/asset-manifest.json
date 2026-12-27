@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/sudoku-solver/static/css/main.8f306031.css",
-    "main.js": "/sudoku-solver/static/js/main.f99c2afd.js",
+    "main.js": "/sudoku-solver/static/js/main.83f3869c.js",
     "index.html": "/sudoku-solver/index.html",
     "main.8f306031.css.map": "/sudoku-solver/static/css/main.8f306031.css.map",
-    "main.f99c2afd.js.map": "/sudoku-solver/static/js/main.f99c2afd.js.map"
+    "main.83f3869c.js.map": "/sudoku-solver/static/js/main.83f3869c.js.map"
   },
   "entrypoints": [
     "static/css/main.8f306031.css",
-    "static/js/main.f99c2afd.js"
+    "static/js/main.83f3869c.js"
   ]
 }
