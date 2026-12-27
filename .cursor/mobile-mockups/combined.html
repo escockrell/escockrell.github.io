@@ -34,6 +34,35 @@
       padding: 6px 8px;
     }
     [hidden] { display: none !important; }
+    .actions,
+    .actions.three {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 4px;
+    }
+    .actions .control-button {
+      flex: 1 1 7.5rem;
+      min-width: 0;
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+    .actions.three .control-button {
+      flex: 1 1 0;
+      font-size: 0.92rem;
+      padding-left: 6px;
+      padding-right: 6px;
+      white-space: nowrap;
+    }
+    @media (max-width: 360px) {
+      .actions.three .control-button {
+        flex: 1 1 calc(50% - 4px);
+        font-size: 1rem;
+        padding-left: 10px;
+        padding-right: 10px;
+        white-space: normal;
+      }
+    }
   </style>
   <script src="mockup.js" defer></script>
   <script src="combined.js" defer></script>
@@ -157,10 +186,10 @@
       <button class="btn" type="button" data-go="solver-techniques">Techniques</button>
     </div>
     <h1 class="solver-title">Sudoku Solver</h1>
-    <div class="board" data-board="000000000000000000000000000000000000000000000000000000000000000000000000000000000" data-focus="0"></div>
-    <div class="pad" aria-label="Number pad">
-      <button type="button" data-action="load-filled">1</button><button type="button" data-action="load-filled">2</button><button type="button" data-action="load-filled">3</button><button type="button" data-action="load-filled">4</button><button type="button" data-action="load-filled">5</button>
-      <button type="button" data-action="load-filled">6</button><button type="button" data-action="load-filled">7</button><button type="button" data-action="load-filled">8</button><button type="button" data-action="load-filled">9</button><button type="button" data-action="reset-board">Clear</button>
+    <div class="board" data-board="000000000000000000000000000000000000000000000000000000000000000000000000000000000" data-focus="0" data-action="load-filled"></div>
+    <div class="actions">
+      <button class="control-button" type="button" data-action="reset-board">Reset</button>
+      <button class="control-button" type="button" data-action="solve-empty">Solve</button>
     </div>
     <div class="string-block">
       <label>Starting Puzzle String</label>
@@ -168,10 +197,6 @@
         <div class="string-value">000000000000000000000000000000000000000000000000000000000000000000000000000000000</div>
         <button class="copy-button" type="button">Copy</button>
       </div>
-    </div>
-    <div class="actions">
-      <button class="control-button" type="button" data-action="reset-board">Reset</button>
-      <button class="control-button" type="button" data-action="solve-empty">Solve</button>
     </div>
   </main>
 
@@ -182,9 +207,9 @@
     </div>
     <h1 class="solver-title">Sudoku Solver</h1>
     <div class="board" data-board="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-given="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-focus="2"></div>
-    <div class="pad" aria-label="Number pad">
-      <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
-      <button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" data-action="reset-board">Clear</button>
+    <div class="actions">
+      <button class="control-button" type="button" data-action="reset-board">Reset</button>
+      <button class="control-button" type="button" data-action="solve-filled">Solve</button>
     </div>
     <div class="string-block">
       <label>Starting Puzzle String</label>
@@ -192,10 +217,6 @@
         <div class="string-value">530070000600195000098000060800060003400803001700020006060000280000419005000080079</div>
         <button class="copy-button" type="button">Copy</button>
       </div>
-    </div>
-    <div class="actions">
-      <button class="control-button" type="button" data-action="reset-board">Reset</button>
-      <button class="control-button" type="button" data-action="solve-filled">Solve</button>
     </div>
   </main>
 
@@ -223,6 +244,11 @@
       <div><strong>Solve Time</strong>1.60 ms</div>
     </div>
     <div class="board" data-board="534678912672195348198342567859761423426853791713924856961537284287419635345286179" data-given="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-solved="true"></div>
+    <div class="actions three">
+      <button class="control-button" type="button" data-go="solver-empty">New Puzzle</button>
+      <button class="control-button" type="button" data-go="solver-results">View Results</button>
+      <button class="control-button" type="button" data-go="solver-changes">View Changes</button>
+    </div>
     <div class="string-block">
       <label>Starting Puzzle String</label>
       <div class="string-row">
@@ -237,11 +263,6 @@
         <button class="copy-button" type="button">Copy</button>
       </div>
     </div>
-    <div class="actions three">
-      <button class="control-button" type="button" data-go="solver-empty">New Puzzle</button>
-      <button class="control-button" type="button" data-go="solver-results">View Results</button>
-      <button class="control-button" type="button" data-go="solver-changes">View Changes</button>
-    </div>
   </main>
 
   <main class="page screen" data-screen="solver-error">
@@ -252,9 +273,9 @@
     <h1 class="solver-title">Sudoku Solver</h1>
     <div class="error-banner">Invalid puzzle: Must have at least 17 given digits</div>
     <div class="board" data-board="800000000000000000000000000000000000000000000000000000000000000000000000000000000" data-given="800000000000000000000000000000000000000000000000000000000000000000000000000000000"></div>
-    <div class="pad" aria-label="Number pad">
-      <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
-      <button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button" data-action="reset-board">Clear</button>
+    <div class="actions">
+      <button class="control-button" type="button" data-action="reset-board">Reset</button>
+      <button class="control-button" type="button" data-action="solve-error">Solve</button>
     </div>
     <div class="string-block">
       <label>Starting Puzzle String</label>
@@ -262,10 +283,6 @@
         <div class="string-value">800000000000000000000000000000000000000000000000000000000000000000000000000000000</div>
         <button class="copy-button" type="button">Copy</button>
       </div>
-    </div>
-    <div class="actions">
-      <button class="control-button" type="button" data-action="reset-board">Reset</button>
-      <button class="control-button" type="button" data-action="solve-error">Solve</button>
     </div>
   </main>
 
