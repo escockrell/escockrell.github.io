@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile mockup — Ethan Cockrell portfolio</title>
+  <link rel="stylesheet" href="mockup.css">
+  <style>
+    .review {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .review h1 { margin-top: 0; }
+    .review a { color: #ffe566; }
+    .entry {
+      display: grid;
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .open-combined {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      background: rgba(46, 204, 113, 0.22);
+      border: 1px solid rgba(46, 204, 113, 0.4);
+      color: white;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .phone {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 12px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .phone iframe {
+      width: 390px;
+      max-width: 100%;
+      height: 760px;
+      border: 0;
+      border-radius: 12px;
+      background: #2a0d4d;
+    }
+    .earlier { margin-top: 28px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="review">
+    <h1>Mobile mockup for review</h1>
+    <p>Open the combined mockup. It is one phone-width model of the whole portfolio: home, menu, contact, and the Sudoku Solver screens. It is not the live site. The plan is in <a href="PLAN.md">PLAN.md</a>.</p>
+    <div class="entry">
+      <a class="open-combined" href="combined.html">Open the combined mockup</a>
+      <section class="phone">
+        <iframe src="combined.html" title="Combined portfolio mockup at phone width"></iframe>
+      </section>
+    </div>
+    <details class="earlier">
+      <summary>Earlier separate screen mockups</summary>
+      <p>These older one-screen files are still here for comparison.</p>
+      <div class="links">
+        <a href="home.html">Home</a>
+        <a href="home-menu.html">Home menu</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact-sent.html">Contact sent</a>
+        <a href="solver-empty.html">Solver empty</a>
+        <a href="solver-filled.html">Solver filled</a>
+        <a href="solver-solving.html">Solver solving</a>
+        <a href="solver-solved.html">Solver solved</a>
+        <a href="solver-error.html">Solver error</a>
+        <a href="solver-results.html">Results</a>
+        <a href="solver-changes.html">Walkthrough</a>
+        <a href="solver-techniques.html">Techniques</a>
+      </div>
+    </details>
+  </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solving Techniques — mobile mockup</title>
+  <link rel="stylesheet" href="mockup.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body>
+  <p class="mock-banner">Mockup for review · techniques · not the live site</p>
+  <main class="page">
+    <div class="solver-bar">
+      <a class="btn" href="home.html">← Portfolio</a>
+      <a class="btn" href="solver-empty.html">← Back</a>
+    </div>
+    <h1 class="solver-title">Solving Techniques</h1>
+    <p>These are the methods the Sudoku Solver uses, grouped the same way as the results screen. Open a level, then a technique.</p>
+
+    <details class="level" open>
+      <summary>Level 0 <span class="hint">Placing a digit</span></summary>
+      <div class="body">
+        <p>A yellow cell is the digit after it is placed. Bold numbers are clues from the puzzle.</p>
+        <details class="level" open>
+          <summary>One in a Row</summary>
+          <div class="body">
+            <p>If a digit is still possible in only one cell of a row, that cell has to be that digit.</p>
+            <div class="frames">
+              <figure>
+                <figcaption>Step 1. Before the placement</figcaption>
+                <div class="board" data-board="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-given="530070000600195000098000060800060003400803001700020006060000280000419005000080079"></div>
+                <p class="caption">The solver scans the row and finds one remaining spot for the digit.</p>
+              </figure>
+              <figure>
+                <figcaption>Step 2. Digit placed</figcaption>
+                <div class="board" data-board="534070000600195000098000060800060003400803001700020006060000280000419005000080079" data-given="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-highlight="2"></div>
+                <p class="caption">The digit is placed in that cell.</p>
+              </figure>
+            </div>
+            <p><a class="btn" href="solver-filled.html">Easy · Open in the solver</a></p>
+          </div>
+        </details>
+        <details class="level"><summary>One in a Column</summary></details>
+        <details class="level"><summary>One in a Group</summary></details>
+        <details class="level"><summary>One in a Cell</summary></details>
+      </div>
+    </details>
+    <details class="level"><summary>Level 1 <span class="hint">Candidate elimination</span></summary></details>
+    <details class="level"><summary>Level 2 <span class="hint">Larger sets and wings</span></summary></details>
+    <details class="level"><summary>Level 3 <span class="hint">Chains and fish</span></summary></details>
+    <details class="level"><summary>Level 4 <span class="hint">Guessing</span></summary></details>
+  </main>
+</body>
+</html>

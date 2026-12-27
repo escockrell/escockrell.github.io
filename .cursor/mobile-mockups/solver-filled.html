@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Solver filled — mobile mockup</title>
+  <link rel="stylesheet" href="mockup.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body>
+  <p class="mock-banner">Mockup for review · filled board · not the live site</p>
+  <main class="page">
+    <div class="solver-bar">
+      <a class="btn" href="home.html">← Portfolio</a>
+      <a class="btn" href="solver-techniques.html">Techniques</a>
+    </div>
+    <h1 class="solver-title">Sudoku Solver</h1>
+    <div class="board" data-board="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-given="530070000600195000098000060800060003400803001700020006060000280000419005000080079" data-focus="2"></div>
+    <div class="pad" aria-label="Number pad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button><button type="button">5</button>
+      <button type="button">6</button><button type="button">7</button><button type="button">8</button><button type="button">9</button><button type="button">Clear</button>
+    </div>
+    <div class="string-block">
+      <label for="start-string">Starting Puzzle String</label>
+      <div class="string-row">
+        <div class="string-value" id="start-string">530070000600195000098000060800060003400803001700020006060000280000419005000080079</div>
+        <button class="copy-button" type="button">Copy</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="control-button" type="button">Reset</button>
+      <button class="control-button" type="button">Solve</button>
+    </div>
+  </main>
+</body>
+</html>
