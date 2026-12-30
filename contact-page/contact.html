@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Proza+Libre&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/ec2aa28181.js" crossorigin="anonymous"></script>
     <script src="../script.js" defer></script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <script type="text/javascript">
@@ -52,14 +53,16 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="brand" href="../index.html">Ethan Cockrell</a>
-        <button class="menu-toggle" type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">☰</button>
-        <nav class="site-nav" id="site-nav">
-            <a href="../index.html#about-me">About Me</a>
-            <a href="../index.html#projects">Projects</a>
-            <a href="../index.html#skills">Skills</a>
-            <a href="./contact.html">Contact</a>
-        </nav>
+        <div class="header-inner">
+            <a class="brand" href="../index.html">Ethan Cockrell</a>
+            <button class="menu-toggle" type="button" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">☰</button>
+            <nav class="site-nav" id="site-nav">
+                <a href="../index.html#about-me">About Me</a>
+                <a href="../index.html#projects">Projects</a>
+                <a href="../index.html#skills">Skills</a>
+                <a href="./contact.html">Contact</a>
+            </nav>
+        </div>
     </header>
 
     <main class="page">
@@ -85,8 +88,12 @@
         </form>
     </main>
     <footer class="site-footer">
-        <a href="https://www.linkedin.com/in/ethan-cockrell/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn profile">in</a>
-        <a href="https://github.com/escockrell" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub profile">GH</a>
+        <a href="https://www.linkedin.com/in/ethan-cockrell/" target="_blank" rel="noopener noreferrer" title="LinkedIn Profile" aria-label="LinkedIn profile">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+        </a>
+        <a href="https://github.com/escockrell" target="_blank" rel="noopener noreferrer" title="GitHub Profile" aria-label="GitHub profile">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
     </footer>
 </body>
 </html>

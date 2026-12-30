@@ -6,6 +6,7 @@
     --glass-border: rgba(222, 226, 230, 0.28);
     --card: rgba(12, 6, 24, 0.28);
     --tap: 44px;
+    --header-height: 65px;
 }
 
 * {
@@ -59,14 +60,20 @@ a {
     position: sticky;
     top: 0;
     z-index: 20;
+    background: rgba(48, 12, 78, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(230, 230, 230, 0.28);
+}
+
+.header-inner {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 10px 16px;
-    background: rgba(48, 12, 78, 0.88);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(230, 230, 230, 0.28);
+    position: relative;
 }
 
 .brand {
@@ -113,8 +120,7 @@ a {
 .page {
     width: min(100%, 900px);
     margin: 0 auto;
-    padding: 16px 16px 32px;
-    flex: 1;
+    padding: 16px 16px 0;
 }
 
 .lead, p {
@@ -122,7 +128,28 @@ a {
 }
 
 section {
-    scroll-margin-top: 72px;
+    scroll-margin-top: var(--header-height);
+}
+
+.page h2 {
+    margin: 0 0 8px;
+    padding: 8px 0;
+    background: transparent;
+}
+
+.page h2.is-stuck {
+    position: fixed;
+    top: calc(var(--header-height) - 1px);
+    z-index: 15;
+    background-color: rgb(75, 26, 155);
+    background-image: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5));
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100vw 100vh;
+}
+
+.title-stick-space {
+    display: block;
 }
 
 /* About Me: original layout and photo rules */
@@ -200,10 +227,28 @@ section {
     font-size: 1.05rem;
 }
 
-.project-shot {
-    width: 100%;
+.sudoku-image-container {
+    display: inline-block;
+    max-width: 45%;
+    margin: 10px;
+    vertical-align: top;
+}
+
+.sudoku-image-container h3 {
+    margin: 5px auto;
+}
+
+.sudoku-image-container img {
+    max-width: 100%;
     border-radius: 8px;
-    margin-top: 8px;
+}
+
+@media only screen and (max-width: 600px) {
+    .sudoku-image-container {
+        display: block;
+        margin: 10px auto;
+        max-width: 100%;
+    }
 }
 
 .btn, .flat-button {
@@ -222,7 +267,6 @@ section {
 }
 
 .btn-primary {
-    width: 100%;
     background: rgba(46, 204, 113, 0.22);
     border-color: rgba(46, 204, 113, 0.4);
 }
@@ -248,7 +292,7 @@ section {
     font-weight: 700;
 }
 
-.skill .mark {
+.skill i {
     font-size: 1.5rem;
     line-height: 1;
 }
@@ -260,11 +304,27 @@ section {
 }
 
 .site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 18;
     display: flex;
     justify-content: center;
     gap: 24px;
     padding: 16px;
     border-top: 1px solid rgba(230, 230, 230, 0.28);
+    background: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5));
+    background-attachment: fixed;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.site-footer.is-visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .site-footer a {
