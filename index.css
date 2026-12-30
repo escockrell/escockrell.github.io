@@ -1,28 +1,44 @@
+:root {
+    --text: #e6e6e6;
+    --muted: #cfcfcf;
+    --link: #ffe566;
+    --glass: rgba(248, 249, 250, 0.12);
+    --glass-border: rgba(222, 226, 230, 0.28);
+    --card: rgba(12, 6, 24, 0.28);
+    --tap: 44px;
+    --header-height: 65px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 html {
     font-size: 16px;
-    font-family: 'Open Sans', sans-serif;
-    color: lightgray;  
-    /* color: #323232; */
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    height: 100vh;
-    margin: 0 auto;
-    max-width: 900px;
-    padding: 0 1rem;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5)); /* comment out if it looks weird*/
+    color: lightgray;
+    font-family: "Segoe UI", "Open Sans", sans-serif;
+    background: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5));
     background-attachment: fixed;
 }
 
-h2 {
-    font-family: 'Proza Libre', sans-serif;
+h1, h2, h3 {
+    font-family: "Proza Libre", Georgia, serif;
+    font-weight: 600;
 }
 
 a {
     color: lightgray;
-    /* color: #323232; */
     text-decoration: none;
     font-weight: 600;
 }
@@ -40,32 +56,103 @@ a {
     color: red;
 }
 
-/* Nav */
-nav {
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(48, 12, 78, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(230, 230, 230, 0.28);
+}
+
+.header-inner {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 10px 16px;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid lightgray; /* color: #323232; */
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
 }
 
-#logo {
-    margin-right: auto;
+.brand {
+    font-family: "Proza Libre", Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1.2;
 }
 
-.navigation-items {
-    margin-left: auto;
-    list-style: none;
-    padding-left: 20px;
-    margin: 0;
+.menu-toggle {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    background: var(--glass);
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
 }
 
-.navigation-item {
-    display: inline-block;
-    margin-right: 15px;
-    margin-top: 5px;
-    margin-bottom: 5px;
+.site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 8px 16px 16px;
+    background: rgb(48, 12, 78);
+    border-bottom: 1px solid rgba(230, 230, 230, 0.28);
 }
 
-/* About Me */
+.site-nav.open {
+    display: grid;
+    gap: 4px;
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--tap);
+    padding: 0 8px;
+    border-radius: 8px;
+}
+
+.page {
+    width: min(100%, 900px);
+    margin: 0 auto;
+    padding: 16px 16px 0;
+}
+
+.lead, p {
+    line-height: 1.55;
+}
+
+section {
+    scroll-margin-top: var(--header-height);
+}
+
+.page h2 {
+    margin: 0 0 8px;
+    padding: 8px 0;
+    background: transparent;
+}
+
+.page h2.is-stuck {
+    position: fixed;
+    top: calc(var(--header-height) - 1px);
+    z-index: 15;
+    background-color: rgb(75, 26, 155);
+    background-image: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5));
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: 100vw 100vh;
+}
+
+.title-stick-space {
+    display: block;
+}
+
+/* About Me: original layout and photo rules */
 #about-me {
     padding: 1rem 0;
 }
@@ -77,28 +164,33 @@ nav {
 
 .about-me-text-container {
     flex: 1;
-    padding-right: 20px; /* Adjust the padding as needed */
+    padding-right: 20px;
 }
 
 .image-container {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    width: 25%; /* Adjust the width as needed */
+    width: 25%;
 }
 
 #official-photo {
     width: 100%;
-    border-radius: 8px; /* Optional: Add border radius for a rounded image */
+    height: auto;
+    border-radius: 8px;
 }
 
 #family-photo {
     display: none;
 }
 
-@media only screen  and (max-width: 600px) {
+@media only screen and (max-width: 600px) {
     .about-me-container {
         flex-direction: column;
+    }
+
+    .about-me-text-container {
+        padding-right: 0;
     }
 
     .image-container {
@@ -112,8 +204,9 @@ nav {
     #official-photo,
     #family-photo {
         width: 40%;
+        height: auto;
         margin: 1rem 0;
-        border-radius: 8px; /* Optional: Add border radius for a rounded image */
+        border-radius: 8px;
     }
 
     #family-photo {
@@ -121,16 +214,24 @@ nav {
     }
 }
 
-/* Projects */
-details summary {
-    margin-left: 20px;
-    list-style: circle; /* Use a disc as the bullet point */
-    display: list-item; /* Display as a list item to show the bullet point */
-    cursor: pointer; /* Show a pointer cursor on hover for the summary */
+.card {
+    background: var(--card);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 12px 0;
+}
+
+.card h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
 }
 
 .sudoku-image-container {
-    max-width: 45%; /* Make the image responsive within its container */
+    display: inline-block;
+    max-width: 45%;
+    margin: 10px;
+    vertical-align: top;
 }
 
 .sudoku-image-container h3 {
@@ -139,94 +240,117 @@ details summary {
 
 .sudoku-image-container img {
     max-width: 100%;
-}
-
-.sudoku-image-container {
-    display: inline-block;
-    margin: 10px; /* Adjust the margin between images as needed */
+    border-radius: 8px;
 }
 
 @media only screen and (max-width: 600px) {
     .sudoku-image-container {
+        display: block;
         margin: 10px auto;
         max-width: 100%;
     }
 }
 
-/* Skills */
-.icon-container {
-    position: relative;
+.btn, .flat-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap);
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: white;
+    font: inherit;
+    font-weight: 700;
     cursor: pointer;
-    display: inline-block;
-    text-align: center;
-    margin: 0 10px;
 }
 
-.tooltip {
-    font-size: 12px;
-    font-weight: bold;
-    position: absolute;
-    left: 30%;
-    top: 0;
-    transform: translateX(-50%);
-    background-color: black;
-    white-space: nowrap;
-    padding: 10px;
-    border-radius: 5px;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.5s ease;
+.btn-primary {
+    background: rgba(46, 204, 113, 0.22);
+    border-color: rgba(46, 204, 113, 0.4);
 }
 
-.tooltip::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    border: 10px solid;
-    border-color: #000 #0000 #0000 #0000;
+.skills {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
-.icon-container:hover .tooltip {
-    top: -130%;
-    visibility: visible;
-    opacity: 0.9;
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 84px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1px solid var(--glass-border);
+    font-size: 0.82rem;
+    font-weight: 700;
 }
 
-.icon-container i {
-    font-size: 40px;
-    margin-right: 20px;
-    margin-bottom: 10px;
-    position: relative;
+.skill i {
+    font-size: 1.5rem;
+    line-height: 1;
 }
 
-.icon-container img {
-    width: 40px;
-    margin-right: 20px;
-    margin-bottom: 20px;
-    vertical-align: middle;
+.skill img {
+    width: 28px;
+    height: 28px;
     filter: invert(1);
 }
 
-/* Footer */
-:root {
-    --skills-distance-from-top: 0; /* default value, overwritten by script.js*/
-    --body-distance-from-top: 0; /* default value, overwritten by script.js*/
-    --footer-top-margin: 0; /* default value, overwritten by script.js*/
+.site-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 18;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 16px;
+    border-top: 1px solid rgba(230, 230, 230, 0.28);
+    background: linear-gradient(to bottom right, rgb(75, 26, 155), rgb(111, 5, 5));
+    background-attachment: fixed;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
 }
 
-footer {
-    width: 100%;
-    height: 51px;
-    margin-top: 98px; /* default value, overwritten by script.js*/
-    border-top: lightgray 1px solid;
-    display: flex;
+.site-footer.is-visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.site-footer a {
+    min-width: var(--tap);
+    min-height: var(--tap);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
+    font-size: 1.4rem;
 }
-  
-footer a {
-    font-size: 30px;
-    margin: 10px 20px;
+
+@media (min-width: 700px) {
+    .site-nav, .site-nav.open {
+        display: flex;
+        position: static;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        gap: 8px;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+
+    .skills {
+        grid-template-columns: repeat(5, 1fr);
+    }
 }

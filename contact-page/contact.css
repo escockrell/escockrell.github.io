@@ -2,56 +2,38 @@
 form {
     display: flex;
     flex-direction: column;
-    align-items: center;
 }
 
-label  {
-    margin-top: 10px;
-    font-weight: bold;
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: 700;
 }
 
 input[type='text'],
-input[type='email'] {
-    width: 50%;
-    border-radius: 5px;
-    background: lightgray;
-    height: 32px;
-    font-family: 'Open Sans', sans-serif;
+input[type='email'],
+textarea {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: #d9d9d9;
+    color: #111;
+    font: inherit;
     font-size: 16px;
-    text-align: center;
-    color: black;
-    margin-top: 5px;
-    margin-bottom: 20px;
+    padding: 12px;
 }
 
 textarea {
-    width: 50%;
-    border-radius: 5px;
-    background: lightgray;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    color: black;
-    height: 200px;
-    min-height: 150px;
-    padding: 5px;
-    margin-top: 5px;
-    margin-bottom: 20px;
+    min-height: 160px;
+    resize: vertical;
 }
 
 .flat-button {
-    color: lightgray;
-    background: 0 0;
-    font-family: 'Open Sans', sans-serif;
-    font-size: 16px;
-    font-weight: bold;
-    text-decoration: none;
-    padding: 8px 10px;
-    border: 2px solid lightgray;
-    border-radius: 5px;
+    width: 100%;
+    margin-top: 18px;
 }
 
 .flat-button:hover {
-    cursor: pointer;
     color: lightgreen;
     background-color: darkslategrey;
 }
@@ -60,15 +42,24 @@ textarea {
     color: red;
 }
 
-@media only screen and (max-width: 600px) {
-    h2,
-    p {
-        text-align: center;
-    }
+.flat-button:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
 
-    input[type='text'],
-    input[type='email'],
-    textarea {
-        width: 100%
-    }
+.status {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: rgba(46, 204, 113, 0.2);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.status.error {
+    background: rgba(231, 76, 60, 0.22);
+    border-color: rgba(231, 76, 60, 0.45);
+}
+
+[hidden] {
+    display: none !important;
 }
