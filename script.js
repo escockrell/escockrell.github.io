@@ -157,6 +157,23 @@ document.addEventListener("DOMContentLoaded", function () {
         setMenu(!nav.classList.contains("open"));
     });
 
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+            setMenu(false);
+            menuButton.focus();
+        }
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!nav.classList.contains("open")) {
+            return;
+        }
+        if (nav.contains(event.target) || menuButton.contains(event.target)) {
+            return;
+        }
+        setMenu(false);
+    });
+
     nav.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function (event) {
             var href = link.getAttribute("href") || "";
